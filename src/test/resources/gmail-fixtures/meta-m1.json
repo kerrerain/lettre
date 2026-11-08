@@ -1,0 +1,13 @@
+{
+  "id": "m1",
+  "threadId": "t1",
+  "snippet": "Q3 invoice attached",
+  "internalDate": "1762594800000",
+  "payload": {
+    "headers": [
+      { "name": "From", "value": "Alice <alice@example.com>" },
+      { "name": "Date", "value": "Sat, 8 Nov 2025 10:00:00 +0100" },
+      { "name": "Subject", "value": "Q3 invoice" }
+    ]
+  }
+}

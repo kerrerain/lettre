@@ -1,0 +1,10 @@
+{
+  "id": "m_missing",
+  "threadId": "t2",
+  "internalDate": "1762508400000",
+  "payload": {
+    "headers": [
+      { "name": "Date", "value": "Fri, 7 Nov 2025 12:00:00 +0100" }
+    ]
+  }
+}

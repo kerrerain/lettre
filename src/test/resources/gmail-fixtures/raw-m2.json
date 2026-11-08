@@ -1,0 +1,8 @@
+{
+  "id": "m2",
+  "threadId": "t2",
+  "labelIds": ["INBOX"],
+  "snippet": "Body text here.",
+  "sizeEstimate": 812,
+  "raw": "RnJvbTogQ2Fyb2wgPGNhcm9sQGV4YW1wbGUuY29tPgpUbzogQm9iIDxib2JAZXhhbXBsZS5jb20-ClN1YmplY3Q6IEJvZHkgdGV4dApEYXRlOiBTYXQsIDggTm92IDIwMjUgMjA6MDA6MDAgKzAxMDAKTWVzc2FnZS1JRDogPG0yQGV4YW1wbGUuY29tPgpYLUdtYWlsLUhpZGRlbi1IZWFkZXI6IGh1c2gtbTIKQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04CgpCb2R5IHRleHQgaGVyZS4="
+}

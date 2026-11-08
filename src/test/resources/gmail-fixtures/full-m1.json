@@ -1,0 +1,82 @@
+{
+  "id": "m1",
+  "threadId": "t1",
+  "labelIds": ["INBOX"],
+  "snippet": "Q3 invoice attached",
+  "sizeEstimate": 8231,
+  "historyId": "2514789",
+  "internalDate": "1762594800000",
+  "payload": {
+    "partId": "",
+    "mimeType": "multipart/mixed",
+    "headers": [
+      { "name": "From", "value": "Alice <alice@example.com>" },
+      { "name": "To", "value": "Bob <bob@example.com>" },
+      { "name": "Subject", "value": "Q3 invoice" },
+      { "name": "Date", "value": "Sat, 8 Nov 2025 10:00:00 +0100" },
+      { "name": "Message-ID", "value": "<m1@example.com>" },
+      { "name": "Content-Type", "value": "multipart/mixed; boundary=\"BOUND1\"" }
+    ],
+    "parts": [
+      {
+        "partId": "0",
+        "mimeType": "multipart/alternative",
+        "parts": [
+          {
+            "partId": "0.0",
+            "mimeType": "text/plain",
+            "headers": [
+              { "name": "Content-Type", "value": "text/plain; charset=ISO-8859-1" }
+            ],
+            "body": { "size": 15, "data": "Vm9pbOAgbGUgY2Fm6Q0K" }
+          },
+          {
+            "partId": "0.1",
+            "mimeType": "text/html",
+            "headers": [
+              { "name": "Content-Type", "value": "text/html; charset=UTF-8" }
+            ],
+            "body": { "size": 39, "data": "PGh0bWw-PGJvZHk-PHA-Vm9pbMOgPC9wPjwvYm9keT48L2h0bWw-" }
+          }
+        ]
+      },
+      {
+        "partId": "1",
+        "mimeType": "application/pdf",
+        "filename": "invoice.pdf",
+        "headers": [
+          { "name": "Content-Disposition", "value": "attachment; filename=\"invoice.pdf\"" }
+        ],
+        "body": { "attachmentId": "att_inv1", "size": 26 }
+      },
+      {
+        "partId": "2",
+        "mimeType": "application/pdf",
+        "filename": "invoice.pdf",
+        "headers": [
+          { "name": "Content-Disposition", "value": "attachment; filename=\"invoice.pdf\"" }
+        ],
+        "body": { "size": 26, "data": "JVBERi0xLjQKZmFrZSBpbnZvaWNlIHR3bwo" }
+      },
+      {
+        "partId": "3",
+        "mimeType": "image/png",
+        "filename": "logo.png",
+        "headers": [
+          { "name": "Content-Disposition", "value": "inline; filename=\"logo.png\"" },
+          { "name": "Content-ID", "value": "<logo-cid>" }
+        ],
+        "body": { "attachmentId": "att_logo", "size": 40 }
+      },
+      {
+        "partId": "4",
+        "mimeType": "text/plain",
+        "filename": "../evil.txt",
+        "headers": [
+          { "name": "Content-Disposition", "value": "attachment; filename=\"../evil.txt\"" }
+        ],
+        "body": { "size": 23, "data": "cGF0aCB0cmF2ZXJzYWwgYXR0ZW1wdAo" }
+      }
+    ]
+  }
+}

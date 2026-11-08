@@ -1,0 +1,21 @@
+{
+  "id": "m2",
+  "threadId": "t2",
+  "labelIds": ["INBOX"],
+  "snippet": "Body text here.",
+  "sizeEstimate": 812,
+  "historyId": "2514790",
+  "internalDate": "1762630800000",
+  "payload": {
+    "partId": "",
+    "mimeType": "text/plain",
+    "headers": [
+      { "name": "From", "value": "Carol <carol@example.com>" },
+      { "name": "To", "value": "Bob <bob@example.com>" },
+      { "name": "Subject", "value": "Body text" },
+      { "name": "Date", "value": "Sat, 8 Nov 2025 20:00:00 +0100" },
+      { "name": "Content-Type", "value": "text/plain; charset=UTF-8" }
+    ],
+    "body": { "size": 17, "data": "Qm9keSB0ZXh0IGhlcmUuDQo" }
+  }
+}

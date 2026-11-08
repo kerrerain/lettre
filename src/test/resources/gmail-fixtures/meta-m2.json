@@ -1,0 +1,13 @@
+{
+  "id": "m2",
+  "threadId": "t2",
+  "snippet": "Body text here.",
+  "internalDate": "1762630800000",
+  "payload": {
+    "headers": [
+      { "name": "From", "value": "Carol <carol@example.com>" },
+      { "name": "Date", "value": "Sat, 8 Nov 2025 20:00:00 +0100" },
+      { "name": "Subject", "value": "Body text" }
+    ]
+  }
+}

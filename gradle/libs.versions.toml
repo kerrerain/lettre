@@ -1,0 +1,24 @@
+[versions]
+google-api-client = "2.9.2"
+google-api-services-gmail = "v1-rev20261005-2.9.2"
+google-oauth-client = "1.39.0"
+gson = "2.15.0"
+picocli = "4.7.7"
+slf4j = "2.0.17"
+logback = "1.5.18"
+junit-jupiter = "5.13.4"
+junit-platform = "1.13.4"
+pmd = "7.29.0"
+
+[libraries]
+google-api-client = { module = "com.google.api-client:google-api-client", version.ref = "google-api-client" }
+google-api-services-gmail = { module = "com.google.apis:google-api-services-gmail", version.ref = "google-api-services-gmail" }
+google-oauth-client = { module = "com.google.oauth-client:google-oauth-client", version.ref = "google-oauth-client" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+picocli = { module = "info.picocli:picocli", version.ref = "picocli" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit-platform" }
+pmd-cli = { module = "net.sourceforge.pmd:pmd-cli", version.ref = "pmd" }
+pmd-java = { module = "net.sourceforge.pmd:pmd-java", version.ref = "pmd" }
