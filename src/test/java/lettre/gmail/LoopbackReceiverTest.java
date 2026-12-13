@@ -1,4 +1,4 @@
-package lettre.auth;
+package lettre.gmail;
 
 import java.net.URI;
 import java.net.http.HttpClient;

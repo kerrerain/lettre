@@ -23,9 +23,12 @@ the bigger picture in `drafts/architecture-draft.md`. Java 25 LTS via Gradle too
 
 ## Conventions worth keeping
 
-- `lettre.gmail.GmailClient` is the one seam. Tests use `JsonGmailClient` fed with real
-  API response JSON from `src/test/resources/gmail-fixtures/`; no mocking framework.
-  The interface is batch-shaped on purpose: `getMetadata(List)` and `getRawAndFull`
+- `lettre.gmail` is a single package hiding everything behind a small public surface:
+  `GmailClient`, `GmailClientFactory`, `OAuthGmailClientFactory`, `GmailApiException`,
+  `AuthFailedException`, `Payloads`. The rest (OAuth flow, token store, loopback receiver,
+  the Google-backed client) is package-private. `JsonGmailClient` lives in the test sources,
+  fed with real API response JSON from `src/test/resources/gmail-fixtures/`; no mocking
+  framework. `GmailClient` is the one seam: the interface is batch-shaped on purpose —
   go through Gmail's batch endpoint because there is no bulk endpoint — one HTTP round
   trip instead of N+1. Quota still scales with the number of messages fetched.
 - OAuth: `LoopbackReceiver` generates a random `state` and rejects mismatching

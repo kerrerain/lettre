@@ -5,13 +5,10 @@ import java.nio.file.Path;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
-import lettre.auth.Auth;
-import lettre.auth.ClientSecret;
 import lettre.cli.GetCommand;
-import lettre.cli.GmailClientFactory;
 import lettre.cli.LatestCommand;
-import lettre.gmail.GmailClient;
-import lettre.gmail.GoogleGmailClient;
+import lettre.gmail.GmailClientFactory;
+import lettre.gmail.OAuthGmailClientFactory;
 
 /**
  * lettre: read a Gmail mailbox through the API to learn what it actually gives you.
@@ -30,10 +27,7 @@ public final class Lettre {
 
     /** Real factory: OAuth desktop flow around the Google Gmail client. */
     public static Lettre real() {
-        return new Lettre(clientSecretFile -> {
-            ClientSecret secret = ClientSecret.load(clientSecretFile);
-            return new Auth().openGmailClient(secret);
-        });
+        return new Lettre(new OAuthGmailClientFactory());
     }
 
     public CommandLine commandLine() {
@@ -43,7 +37,7 @@ public final class Lettre {
         return root;
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.exit(real().commandLine().execute(args));
     }
 }

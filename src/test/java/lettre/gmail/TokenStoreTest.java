@@ -1,4 +1,4 @@
-package lettre.auth;
+package lettre.gmail;
 
 import java.io.IOException;
 import java.nio.file.Files;

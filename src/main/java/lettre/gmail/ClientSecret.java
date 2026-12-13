@@ -1,4 +1,4 @@
-package lettre.auth;
+package lettre.gmail;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -13,7 +13,7 @@ import com.google.gson.JsonParser;
  * OAuth client application credentials (the client_secret.json downloaded from Google Cloud).
  * Resolution order: explicit path, LETTRE_CLIENT_SECRET env var, then ~/.lettre/client_secret.json.
  */
-public record ClientSecret(String clientId, String clientSecret) {
+record ClientSecret(String clientId, String clientSecret) {
 
     public static ClientSecret load(Path path) {
         if (path == null || !Files.isRegularFile(path)) {

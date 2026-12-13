@@ -8,6 +8,7 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
 import lettre.gmail.GmailClient;
+import lettre.gmail.GmailClientFactory;
 import lettre.gmail.Payloads;
 
 @Command(name = "latest", mixinStandardHelpOptions = true,
