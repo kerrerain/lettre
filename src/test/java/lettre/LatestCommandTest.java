@@ -4,9 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import lettre.gmail.JsonGmailClient;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class LatestCommandTest extends CliTest {
 
@@ -14,36 +12,36 @@ class LatestCommandTest extends CliTest {
     void listsIdDateSenderAndSnippet() throws Exception {
         CliRun run = run(Fixtures.gmail(), "latest");
 
-        assertEquals(0, run.exit(), run.err());
-        assertEquals(2, run.out().trim().split("\n").length, run.out());
-        assertTrue(run.out().contains("m1"), run.out());
-        assertTrue(run.out().contains("Sat, 8 Nov 2025 10:00:00 +0100"), run.out());
-        assertTrue(run.out().contains("Alice <alice@example.com>"), run.out());
-        assertTrue(run.out().contains("Q3 invoice attached"), run.out());
+        assertThat(run.exit()).as("stderr: %s", run.err()).isZero();
+        assertThat(run.out().trim().split("\n")).hasSize(2);
+        assertThat(run.out()).contains("m1");
+        assertThat(run.out()).contains("Sat, 8 Nov 2025 10:00:00 +0100");
+        assertThat(run.out()).contains("Alice <alice@example.com>");
+        assertThat(run.out()).contains("Q3 invoice attached");
     }
 
     @Test
     void missingSnippetAndSenderBecomeExplicitMarkers() throws Exception {
         CliRun run = run(Fixtures.gmail(), "latest");
 
-        assertTrue(run.out().contains("(no snippet)"), run.out());
-        assertTrue(run.out().contains("(unknown sender)"), run.out());
+        assertThat(run.out()).contains("(no snippet)");
+        assertThat(run.out()).contains("(unknown sender)");
     }
 
     @Test
     void limitCapsTheList() throws Exception {
         CliRun run = run(Fixtures.gmail(), "latest", "--limit", "1");
 
-        assertEquals(0, run.exit(), run.err());
-        assertTrue(run.out().contains("m1"), run.out());
-        assertFalse(run.out().contains("m_missing"), run.out());
+        assertThat(run.exit()).as("stderr: %s", run.err()).isZero();
+        assertThat(run.out()).contains("m1");
+        assertThat(run.out()).doesNotContain("m_missing");
     }
 
     @Test
     void noMessagesPrintsANote() throws Exception {
         CliRun run = run(new JsonGmailClient().listResponse("{\"messages\":[]}"), "latest");
 
-        assertEquals(0, run.exit(), run.err());
-        assertTrue(run.out().contains("no messages"), run.out());
+        assertThat(run.exit()).as("stderr: %s", run.err()).isZero();
+        assertThat(run.out()).contains("no messages");
     }
 }
