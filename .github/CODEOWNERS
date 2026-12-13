@@ -1,0 +1,13 @@
+# Security-critical code. Any PR touching these files requires an explicit review
+# from the owner before merging (enforced by branch protection + this file).
+# These files carry the security invariants of the app:
+#   - TokenStore: token file created 0600 atomically, never write-then-chmod
+#   - LoopbackReceiver: random OAuth state, redirects with a mismatching state rejected
+#   - Auth / ClientSecret: OAuth flow, scope limited to gmail.readonly, secret loading
+#   - the two tests pin the invariants above; weakening them is a security regression
+/src/main/java/lettre/gmail/TokenStore.java          @kerrerain
+/src/main/java/lettre/gmail/LoopbackReceiver.java   @kerrerain
+/src/main/java/lettre/gmail/Auth.java               @kerrerain
+/src/main/java/lettre/gmail/ClientSecret.java       @kerrerain
+/src/test/java/lettre/gmail/TokenStoreTest.java     @kerrerain
+/src/test/java/lettre/gmail/LoopbackReceiverTest.java @kerrerain
