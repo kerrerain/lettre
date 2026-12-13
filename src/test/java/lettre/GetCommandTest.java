@@ -10,10 +10,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
 /** Raw mode (message.eml + headers.json) and the error paths of `lettre get`. */
 class GetCommandTest extends CliTest {
@@ -26,10 +23,11 @@ class GetCommandTest extends CliTest {
         Path out = temp.resolve("out");
         CliRun run = run(Fixtures.gmail(), "get", "--id", "m2", "--out", out.toString());
 
-        assertEquals(0, run.exit(), run.err());
-        assertArrayEquals(Fixtures.decode("raw-m2.json", "raw"), Files.readAllBytes(out.resolve("message.eml")));
+        assertThat(run.exit()).as("stderr: %s", run.err()).isZero();
+        assertThat(Files.readAllBytes(out.resolve("message.eml")))
+                .containsExactly(Fixtures.decode("raw-m2.json", "raw"));
         String eml = Files.readString(out.resolve("message.eml"), StandardCharsets.UTF_8);
-        assertTrue(eml.contains("X-Gmail-Hidden-Header"), "hidden header must survive in the raw bytes");
+        assertThat(eml).as("hidden header must survive in the raw bytes").contains("X-Gmail-Hidden-Header");
     }
 
     @Test
@@ -37,18 +35,18 @@ class GetCommandTest extends CliTest {
         Path out = temp.resolve("out");
         CliRun run = run(Fixtures.gmail(), "get", "--id", "m2", "--out", out.toString());
 
-        assertEquals(0, run.exit(), run.err());
+        assertThat(run.exit()).as("stderr: %s", run.err()).isZero();
         JsonObject headers = JsonParser.parseString(
                 Files.readString(out.resolve("headers.json"), StandardCharsets.UTF_8)).getAsJsonObject();
 
-        assertEquals("m2", headers.get("id").getAsString());
-        assertEquals("t2", headers.get("threadId").getAsString());
-        assertEquals(812, headers.get("sizeEstimate").getAsInt());
-        assertEquals("1762630800000", headers.get("internalDateRaw").getAsString());
-        assertEquals("2025-11-08T19:40:00Z", headers.get("internalDateIso").getAsString());
-        assertEquals("[\"INBOX\"]", headers.get("labelIds").toString());
-        assertEquals("Carol <carol@example.com>", header(headers, "From"));
-        assertEquals("Body text", header(headers, "Subject"));
+        assertThat(headers.get("id").getAsString()).isEqualTo("m2");
+        assertThat(headers.get("threadId").getAsString()).isEqualTo("t2");
+        assertThat(headers.get("sizeEstimate").getAsInt()).isEqualTo(812);
+        assertThat(headers.get("internalDateRaw").getAsString()).isEqualTo("1762630800000");
+        assertThat(headers.get("internalDateIso").getAsString()).isEqualTo("2025-11-08T19:40:00Z");
+        assertThat(headers.get("labelIds").toString()).isEqualTo("[\"INBOX\"]");
+        assertThat(header(headers, "From")).isEqualTo("Carol <carol@example.com>");
+        assertThat(header(headers, "Subject")).isEqualTo("Body text");
     }
 
     @Test
@@ -56,9 +54,10 @@ class GetCommandTest extends CliTest {
         Path out = temp.resolve("out");
         CliRun run = run(Fixtures.gmail(), "get", "--id", "m2", "--out", out.toString());
 
-        assertEquals(0, run.exit(), run.err());
-        assertEquals("Body text here.\r\n", Files.readString(out.resolve("body.txt"), StandardCharsets.UTF_8));
-        assertFalse(Files.exists(out.resolve("attachments")), "no attachments: no attachments dir");
+        assertThat(run.exit()).as("stderr: %s", run.err()).isZero();
+        assertThat(Files.readString(out.resolve("body.txt"), StandardCharsets.UTF_8))
+                .isEqualTo("Body text here.\r\n");
+        assertThat(out.resolve("attachments")).as("no attachments: no attachments dir").doesNotExist();
     }
 
     @Test
@@ -66,11 +65,13 @@ class GetCommandTest extends CliTest {
         Path out = temp.resolve("should-not-exist");
         CliRun run = run(Fixtures.gmail(), "get", "--id", "no-such-id", "--out", out.toString());
 
-        assertEquals(2, run.exit(), run.err());
-        assertTrue(run.err().contains("no message with id 'no-such-id'"), run.err());
-        assertTrue(run.err().contains("404"), run.err());
-        assertFalse(run.err().contains("Exception"), "stack traces must not reach the user\n" + run.err());
-        assertFalse(Files.exists(out), "a failed get must not leave a folder behind");
+        assertThat(run.exit()).as("stderr: %s", run.err()).isEqualTo(2);
+        assertThat(run.err()).contains("no message with id 'no-such-id'");
+        assertThat(run.err()).contains("404");
+        assertThat(run.err())
+                .as("stack traces must not reach the user%n%s", run.err())
+                .doesNotContain("Exception");
+        assertThat(out).as("a failed get must not leave a folder behind").doesNotExist();
     }
 
     @Test
@@ -81,18 +82,18 @@ class GetCommandTest extends CliTest {
 
         CliRun run = run(Fixtures.gmail(), "get", "--id", "m2", "--out", out.toString());
 
-        assertEquals(4, run.exit(), run.err());
-        assertTrue(run.err().contains("refusing to overwrite"), run.err());
-        assertEquals("precious", Files.readString(out.resolve("keep.txt")));
-        assertEquals(1, Files.list(out).count());
+        assertThat(run.exit()).as("stderr: %s", run.err()).isEqualTo(4);
+        assertThat(run.err()).contains("refusing to overwrite");
+        assertThat(Files.readString(out.resolve("keep.txt"))).isEqualTo("precious");
+        assertThat(Files.list(out)).hasSize(1);
     }
 
     @Test
     void warnsWhenTheIdLooksLikeAWebUiHash() throws Exception {
         CliRun run = run(Fixtures.gmail(), "get", "--id", "FMfcHashFromBrowser", "--out", temp.resolve("x").toString());
 
-        assertTrue(run.err().contains("web UI hash"), run.err());
-        assertTrue(run.err().contains("lettre latest"), run.err());
+        assertThat(run.err()).contains("web UI hash");
+        assertThat(run.err()).contains("lettre latest");
     }
 
     private static String header(JsonObject headers, String name) {

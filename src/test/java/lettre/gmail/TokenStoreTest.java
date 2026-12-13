@@ -10,9 +10,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.api.condition.OS;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class TokenStoreTest {
 
@@ -22,22 +20,22 @@ class TokenStoreTest {
     @Test
     void roundTripsTokens() {
         TokenStore store = new TokenStore(temp.resolve("lettre"));
-        assertFalse(Files.exists(store.file()));
+        assertThat(store.file()).doesNotExist();
 
         TokenStore.Token token = new TokenStore.Token("access-1", "refresh-1", 1762630800000L,
                 "https://www.googleapis.com/auth/gmail.readonly");
         store.save(token);
-        assertEquals(token, store.load());
+        assertThat(store.load()).isEqualTo(token);
 
         store.save(new TokenStore.Token("access-2", "refresh-1", 1762630860000L, null));
-        assertEquals(new TokenStore.Token("access-2", "refresh-1", 1762630860000L, null), store.load());
+        assertThat(store.load()).isEqualTo(new TokenStore.Token("access-2", "refresh-1", 1762630860000L, null));
     }
 
     @Test
     void loadWithoutFileReturnsNull() {
         TokenStore store = new TokenStore(temp.resolve("lettre"));
-        assertFalse(Files.exists(store.file()));
-        assertNull(store.load());
+        assertThat(store.file()).doesNotExist();
+        assertThat(store.load()).isNull();
     }
 
     @Test
@@ -46,7 +44,7 @@ class TokenStoreTest {
         TokenStore store = new TokenStore(temp.resolve("lettre"));
         store.save(new TokenStore.Token("access-1", "refresh-1", 1L, null));
 
-        assertEquals("rw-------", PosixFilePermissions.toString(Files.getPosixFilePermissions(store.file())));
-        assertEquals("rwx------", PosixFilePermissions.toString(Files.getPosixFilePermissions(store.dir())));
+        assertThat(PosixFilePermissions.toString(Files.getPosixFilePermissions(store.file()))).isEqualTo("rw-------");
+        assertThat(PosixFilePermissions.toString(Files.getPosixFilePermissions(store.dir()))).isEqualTo("rwx------");
     }
 }

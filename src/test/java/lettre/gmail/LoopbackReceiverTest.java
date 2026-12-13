@@ -10,9 +10,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LoopbackReceiverTest {
 
@@ -33,36 +32,34 @@ class LoopbackReceiverTest {
     void returnsTheCodeWhenTheStateMatches() throws Exception {
         request("code=real-code", receiver.state());
 
-        assertEquals("real-code", receiver.awaitCode(Duration.ofSeconds(5)));
+        assertThat(receiver.awaitCode(Duration.ofSeconds(5))).isEqualTo("real-code");
     }
 
     @Test
     void rejectsARedirectWithTheWrongState() throws Exception {
         request("code=attacker-code", "not-the-state-" + receiver.state());
 
-        AuthFailedException e = assertThrowsExactly(AuthFailedException.class,
-                () -> receiver.awaitCode(Duration.ofSeconds(5)));
-        assertEquals("authorization redirect rejected: state mismatch (not the request lettre started)",
-                e.getMessage());
+        assertThatThrownBy(() -> receiver.awaitCode(Duration.ofSeconds(5)))
+                .isExactlyInstanceOf(AuthFailedException.class)
+                .hasMessage("authorization redirect rejected: state mismatch (not the request lettre started)");
     }
 
     @Test
     void rejectsARedirectWithoutAState() throws Exception {
         request("code=attacker-code", null);
 
-        AuthFailedException e = assertThrowsExactly(AuthFailedException.class,
-                () -> receiver.awaitCode(Duration.ofSeconds(5)));
-        assertEquals("authorization redirect rejected: state mismatch (not the request lettre started)",
-                e.getMessage());
+        assertThatThrownBy(() -> receiver.awaitCode(Duration.ofSeconds(5)))
+                .isExactlyInstanceOf(AuthFailedException.class)
+                .hasMessage("authorization redirect rejected: state mismatch (not the request lettre started)");
     }
 
     @Test
     void reportsADeclinedConsent() throws Exception {
         request("error=access_denied", null);
 
-        AuthFailedException e = assertThrows(AuthFailedException.class,
-                () -> receiver.awaitCode(Duration.ofSeconds(5)));
-        assertEquals("authorization declined (access_denied)", e.getMessage());
+        assertThatThrownBy(() -> receiver.awaitCode(Duration.ofSeconds(5)))
+                .isInstanceOf(AuthFailedException.class)
+                .hasMessage("authorization declined (access_denied)");
     }
 
     private void request(String query, String state) throws Exception {
