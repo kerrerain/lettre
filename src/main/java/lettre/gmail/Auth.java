@@ -1,4 +1,4 @@
-package lettre.auth;
+package lettre.gmail;
 
 import java.awt.Desktop;
 import java.io.IOException;
@@ -22,14 +22,12 @@ import com.google.api.services.gmail.Gmail;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import lettre.gmail.GmailClient;
-import lettre.gmail.GoogleGmailClient;
 
 /**
  * OAuth installed-app flow, scope gmail.readonly only. Reuses the cached token from
  * ~/.lettre/ and refreshes it in place; performs the browser consent dance on first run.
  */
-public final class Auth {
+final class Auth {
 
     private static final Logger logger = LoggerFactory.getLogger(Auth.class);
 

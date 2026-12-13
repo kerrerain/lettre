@@ -8,6 +8,7 @@ import picocli.CommandLine.Option;
 import lettre.dump.MessageDumper;
 import lettre.gmail.GmailApiException;
 import lettre.gmail.GmailClient;
+import lettre.gmail.GmailClientFactory;
 
 @Command(name = "get", mixinStandardHelpOptions = true,
         description = "Write one message to a folder: message.eml, headers.json, body, attachments.")

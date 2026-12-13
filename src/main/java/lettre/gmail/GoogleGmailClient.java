@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * and `get` one for its raw+full pair (Gmail has no bulk endpoint; batching
  * saves the round trips, not the quota units). Errors map to GmailApiException.
  */
-public final class GoogleGmailClient implements GmailClient {
+final class GoogleGmailClient implements GmailClient {
 
     private static final String USER = "me";
 

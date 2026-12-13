@@ -1,4 +1,4 @@
-package lettre.auth;
+package lettre.gmail;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -20,7 +20,7 @@ import com.google.gson.GsonBuilder;
  * Token cache at ~/.lettre/gmail-token.json (or a given directory). The file is written with
  * 0600 permissions and the directory with 0700, so nothing but the owner reads the token.
  */
-public final class TokenStore {
+final class TokenStore {
 
     public static final String TOKEN_FILE = "gmail-token.json";
 

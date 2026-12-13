@@ -9,9 +9,11 @@ import picocli.CommandLine;
 import picocli.CommandLine.Model.CommandSpec;
 import picocli.CommandLine.Spec;
 
-import lettre.auth.AuthFailedException;
+import lettre.dump.UsageException;
+import lettre.gmail.AuthFailedException;
 import lettre.gmail.GmailApiException;
 import lettre.gmail.GmailClient;
+import lettre.gmail.GmailClientFactory;
 
 /**
  * Shared plumbing for all commands: opens the Gmail client from the --client-secret option,

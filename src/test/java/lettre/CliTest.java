@@ -17,7 +17,7 @@ abstract class CliTest {
     }
 
     protected CliRun run(JsonGmailClient client, String... args) throws IOException {
-        CommandLine cli = new Lettre(secretFile -> client).commandLine();
+        CommandLine cli = new Lettre(new FixedGmailClientFactory(client)).commandLine();
         ByteArrayOutputStream outBytes = new ByteArrayOutputStream();
         ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
         cli.setOut(new PrintWriter(new OutputStreamWriter(outBytes, StandardCharsets.UTF_8), true));

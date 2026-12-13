@@ -14,7 +14,6 @@ import java.util.Set;
 import com.google.api.services.gmail.model.Message;
 import com.google.api.services.gmail.model.MessagePart;
 
-import lettre.cli.UsageException;
 import lettre.gmail.GmailClient;
 import lettre.gmail.Payloads;
 
